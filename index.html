@@ -1,49 +1,49 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>��� ��� ��� � ����</title>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Бот для заявок · Демо</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#eaf1ff;background:#0d1523;font:16px/1.53 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(20px,5vw,56px)}header{margin-bottom:26px}small,.eyebrow{display:block;color:#9eb4d8;letter-spacing:.13em;font-weight:700;font-size:.73rem;text-transform:uppercase}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;margin:12px 0 16px}h2{font-size:1.15rem;margin:0}p{margin:8px 0 14px}header p,.hint{color:#b4c3dd}button,input{font:inherit}button{min-height:44px;background:#aeeaff;color:#081825;border:0;border-radius:10px;padding:8px 14px;font-weight:680;cursor:pointer}button.alt{background:none;color:#bfe3ff;border:1px solid #587798}button:focus-visible,input:focus-visible{outline:2px solid #f4d786;outline-offset:3px}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}.panel{min-width:0;background:#142236;border:1px solid #304464;border-radius:17px;overflow:hidden}.bar{padding:18px;border-bottom:1px solid #304464}.body{padding:18px}.bar small{margin-top:3px}ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:9px;max-height:255px;overflow:auto;overscroll-behavior:contain}.bubble{max-width:90%;width:fit-content;background:#233a55;padding:9px 13px;border-radius:11px;overflow-wrap:anywhere}.me{justify-self:end;background:#284d64}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}label{display:block;margin:10px 0 5px}input{min-width:0;width:100%;border:1px solid #6481a4;border-radius:10px;background:#0e1929;color:#fff;padding:9px 12px}.notice{border-left:3px solid #70def0;padding:8px 12px;background:#1a3047;margin-top:14px;overflow-wrap:anywhere}.empty{color:#b4c3dd}.sheet{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #304464}th{color:#a7bacf}td{overflow-wrap:anywhere}footer{margin-top:20px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
 </style></head>
-<body><main><header><small>����䮫?� � ?��ࠪ⨢�� ����</small><h1>��� �१ Telegram</h1><p>�ன�� ��� ��?�� � �����, � ��ਬ�� ���᭨�. �� ᨬ���?�: �ࠢ��? Telegram ? Google Sheets �� �?����祭?. ������⮢� ��� �������? ���?.</p><button id="reset" class="alt" type="button">���� ᯮ���</button></header>
-<div class="grid"><section class="panel" aria-labelledby="chatTitle"><div class="bar"><h2 id="chatTitle">��� ?� ��⮬</h2><small id="phase">����</small></div><div class="body"><ul id="chat" role="log" aria-label="�������"></ul><div id="action"></div></div></section>
-<section class="panel" aria-labelledby="ownerTitle"><div class="bar"><h2 id="ownerTitle">�� ����� ���᭨�</h2><small>������?� Google Sheets � ᯮ�?饭��</small></div><div class="body" id="owner" aria-live="polite"></div></section></div>
-<footer class="hint">���? ������ ��� � �?� ������? � �������� �?�� �� ���������.</footer></main>
+<body><main><header><small>Портфоліо · інтерактивне демо</small><h1>Заявка через Telegram</h1><p>Пройди шлях клієнта й побач, що отримує власник. Це симуляція: справжні Telegram і Google Sheets не підключені. Використовуй лише вигадані дані.</p><button id="reset" class="alt" type="button">Почати спочатку</button></header>
+<div class="grid"><section class="panel" aria-labelledby="chatTitle"><div class="bar"><h2 id="chatTitle">Чат із ботом</h2><small id="phase">Меню</small></div><div class="body"><ul id="chat" role="log" aria-label="Розмова"></ul><div id="action"></div></div></section>
+<section class="panel" aria-labelledby="ownerTitle"><div class="bar"><h2 id="ownerTitle">Що бачить власник</h2><small>Симуляція Google Sheets та сповіщення</small></div><div class="body" id="owner" aria-live="polite"></div></section></div>
+<footer class="hint">Дані живуть лише в цій вкладці й зникають після її оновлення.</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const EX={name:'����� ����',service:'��������?�',phone:'+49 000 000000',detail:'���� �?������ �?�� ������㢠��� ����㪠.'};
-const SERVICES=['��������?�','������㢠��� ��','?�� ���㣠'];
+const EX={name:'Олена Демо',service:'Консультація',phone:'+49 000 000000',detail:'Хочу дізнатися ціну налаштування ноутбука.'};
+const SERVICES=['Консультація','Налаштування ПК','Інша послуга'];
 let data={},rows=[],latest=null;
 function phoneOK(s){return /^\+?[0-9 -]+$/.test(s)&&/^[0-9]{7,15}$/.test(s.replace(/[^0-9]/g,''));}
 const make=(tag,value,clazz)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(clazz)e.className=clazz;return e};
-function bubble(s,own=false){const li=make('li',(own?'��: ':'���: ')+s,'bubble'+(own?' me':''));$('chat').append(li);$('chat').scrollTop=$('chat').scrollHeight}
+function bubble(s,own=false){const li=make('li',(own?'Ви: ':'Бот: ')+s,'bubble'+(own?' me':''));$('chat').append(li);$('chat').scrollTop=$('chat').scrollHeight}
 function btn(s,fn,alt=false){const b=make('button',s,alt?'alt':'');b.type='button';b.addEventListener('click',fn);return b}
 function actions(...b){const div=make('div',undefined,'actions');div.append(...b);$('action').append(div);return div}
 function phase(s){$('phase').textContent=s;$('action').replaceChildren()}
 function screen(){
   $('owner').replaceChildren();
-  if(!rows.length){$('owner').append(make('p','���� ��� �����. �冷� ? ᯮ�?饭�� �'����� �?�� �?�⢥द����.','empty'));return;}
+  if(!rows.length){$('owner').append(make('p','Поки заявок немає. Рядок і сповіщення з’являться після підтвердження.','empty'));return;}
   const wrap=make('div',undefined,'sheet'),table=make('table'),head=table.createTHead().insertRow(),body=table.createTBody();
-  for(const col of ['�����','?�'�','���㣠','�����'])head.append(make('th',col));
+  for(const col of ['Номер','Ім’я','Послуга','Статус'])head.append(make('th',col));
   for(const item of rows){const row=body.insertRow();for(const val of [item.id,item.name,item.service,item.status])row.append(make('td',val));}
-  wrap.append(table);$('owner').append(wrap,make('div','?? ���� ��� '+latest.id+': '+latest.service+' � '+latest.name+' � '+latest.phone+' � '+latest.detail,'notice'));
+  wrap.append(table);$('owner').append(wrap,make('div','🔔 Нова заявка '+latest.id+': '+latest.service+' · '+latest.name+' · '+latest.phone+' · '+latest.detail,'notice'));
 }
-function begin(){data={};bubble('���� ���',true);field('?�'�','�� �� ⥡� ��������?',EX.name,'text',v=>v.length>=2,'����� �������� ?�'� (�?� ���� ᨬ���?�).',v=>{data.name=v;service()})}
+function begin(){data={};bubble('Нова заявка',true);field('Ім’я','Як до тебе звертатися?',EX.name,'text',v=>v.length>=2,'Введи вигадане ім’я (від двох символів).',v=>{data.name=v;service()})}
 function field(name,prompt,sample,type,valid,error,next){
   phase(name);bubble(prompt);
   const form=make('form'),label=make('label',name),input=make('input'),status=make('p');
   label.htmlFor=input.id='answer';input.type=type;input.maxLength=type==='tel'?32:180;input.autocomplete='off';status.id='feedback';status.setAttribute('role','alert');input.setAttribute('aria-describedby',status.id);
-  const submit=make('button','���?');submit.type='submit';const a=make('div',undefined,'actions');
-  a.append(submit,btn('����-���?',()=>{input.value=sample;form.requestSubmit()},true),btn('����㢠�',cancel,true));
+  const submit=make('button','Далі');submit.type='submit';const a=make('div',undefined,'actions');
+  a.append(submit,btn('Демо-дані',()=>{input.value=sample;form.requestSubmit()},true),btn('Скасувати',cancel,true));
   form.append(label,input,a,status);$('action').append(form);
   form.onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!valid(v)){status.textContent=error;input.setAttribute('aria-invalid','true');input.focus();return}bubble(v,true);next(v)};
   input.focus({preventScroll:true});
 }
-function service(){phase('���㣠');bubble('���� �����.');actions(...SERVICES.map(s=>btn(s,()=>{data.service=s;bubble(s,true);field('����䮭','����� ��������� ⥫�䮭 ��� ���᭨ <����-���?>.',EX.phone,'tel',phoneOK,'����䮭 ��� �?��� �?� 7 �� 15 ���. ����� ����� +, �஡?�� � ���?�.',v=>{data.phone=v;field('����','���⪮ ����, � ����?���.',EX.detail,'text',d=>d.length>=3,'����� �� � �� ᨬ����.',d=>{data.detail=d;review()})})})),btn('����㢠�',cancel,true));}
-function review(){phase('�?�⢥द����');bubble('��ॢ?� ���: '+[data.name,data.service,data.phone,data.detail].join(' � '));actions(btn('�?�⢥न� ���',confirm),btn('�������� ������',begin,true),btn('����㢠�',cancel,true));}
-function confirm(){latest={...data,id:'DEMO-'+String(rows.length+1).padStart(3,'0'),status:'��ਬ���'};rows.push(latest);data={};screen();bubble('��� '+latest.id+' ��ਬ���.');menu();}
-function sample(){data={...EX};bubble('�������� ����-���',true);review()}
-function cancel(){data={};bubble('��� ᪠ᮢ���. �?箣� �� ���०���.');menu()}
-function menu(){phase('����');actions(btn('���� ���',begin),btn('�������� ����-���',sample,true),...(latest?[btn('����� ���� ���',()=>{bubble('����� ���� ���',true);bubble(latest.id+': '+latest.status+'. ����� ����㯭�� ��� ��� ��� �?�� ������?�.')},true)]:[]))}
-function reset(){data={};rows=[];latest=null;$('chat').replaceChildren();bubble('�?��! ��� ����� ������ ��⮢� ���.');screen();menu();}
+function service(){phase('Послуга');bubble('Обери послугу.');actions(...SERVICES.map(s=>btn(s,()=>{data.service=s;bubble(s,true);field('Телефон','Укажи вигаданий телефон або натисни «Демо-дані».',EX.phone,'tel',phoneOK,'Телефон має містити від 7 до 15 цифр. Можна додати +, пробіли й дефіси.',v=>{data.phone=v;field('Опис','Коротко опиши, що потрібно.',EX.detail,'text',d=>d.length>=3,'Додай хоча б три символи.',d=>{data.detail=d;review()})})})),btn('Скасувати',cancel,true));}
+function review(){phase('Підтвердження');bubble('Перевір заявку: '+[data.name,data.service,data.phone,data.detail].join(' · '));actions(btn('Підтвердити заявку',confirm),btn('Заповнити заново',begin,true),btn('Скасувати',cancel,true));}
+function confirm(){latest={...data,id:'DEMO-'+String(rows.length+1).padStart(3,'0'),status:'Отримано'};rows.push(latest);data={};screen();bubble('Заявку '+latest.id+' отримано.');menu();}
+function sample(){data={...EX};bubble('Заповнити демо-заявку',true);review()}
+function cancel(){data={};bubble('Заявку скасовано. Нічого не збережено.');menu()}
+function menu(){phase('Меню');actions(btn('Нова заявка',begin),btn('Заповнити демо-заявку',sample,true),...(latest?[btn('Статус моєї заявки',()=>{bubble('Статус моєї заявки',true);bubble(latest.id+': '+latest.status+'. Статус доступний лише для заявки цієї демосесії.')},true)]:[]))}
+function reset(){data={};rows=[];latest=null;$('chat').replaceChildren();bubble('Вітаю! Тут можна залишити тестову заявку.');screen();menu();}
 $('reset').addEventListener('click',reset);reset();
 </script></body></html>
